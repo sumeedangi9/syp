@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudentPulse - Home</title>
+  <!-- minimal home layout with navbar and sidebars -->
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #fafafa;
+      color: #111111;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* top navbar */
+    .navbar {
+      height: 54px;
+      background: #ffffff;
+      border-bottom: 1px solid #dddddd;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-brand {
+      font-size: 16px;
+      font-weight: 600;
+      color: #111111;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-search {
+      width: 100%;
+      max-width: 380px;
+      height: 34px;
+      padding: 0 10px;
+      font-size: 13px;
+      color: #111111;
+      background: #fafafa;
+      border: 1px solid #cccccc;
+      outline: none;
+    }
+
+    .nav-search:focus {
+      background: #ffffff;
+      border-color: #111111;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-user {
+      font-size: 12px;
+      color: #666666;
+    }
+
+    .btn {
+      height: 32px;
+      padding: 0 12px;
+      font-size: 12px;
+      font-weight: 500;
+      background: #ffffff;
+      color: #111111;
+      border: 1px solid #cccccc;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .btn:hover {
+      border-color: #111111;
+    }
+
+    .btn-dark {
+      background: #111111;
+      color: #ffffff;
+      border-color: #111111;
+    }
+
+    .btn-dark:hover {
+      background: #2b2b2b;
+    }
+
+    /* main layout with sidebars */
+    .layout {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 200px 1fr 220px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .side-box {
+      background: #ffffff;
+      border: 1px solid #dddddd;
+      padding: 14px;
+    }
+
+    .side-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #666666;
+      margin-bottom: 10px;
+    }
+
+    .side-nav {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .side-nav a {
+      display: block;
+      padding: 6px 8px;
+      font-size: 13px;
+      color: #333333;
+      text-decoration: none;
+    }
+
+    .side-nav a:hover,
+    .side-nav a.active {
+      background: #f2f2f2;
+      color: #111111;
+      font-weight: 500;
+    }
+
+    .feed-placeholder {
+      background: #ffffff;
+      border: 1px dashed #cccccc;
+      min-height: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #777777;
+      font-size: 13px;
+    }
+
+    .side-note {
+      font-size: 12px;
+      color: #666666;
+    }
+
+    @media (max-width: 860px) {
+      .layout {
+        grid-template-columns: 180px 1fr;
+      }
+      .sidebar-right {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-search {
+        display: none;
+      }
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- top navbar -->
+  <header class="navbar">
+    <a href="home.html" class="nav-brand">StudentPulse</a>
+    <input type="text" class="nav-search" placeholder="Search questions or topics..." />
+    <div class="nav-actions">
+      <span id="nav-user" class="nav-user">student</span>
+      <a href="#" class="btn btn-dark">+ New Post</a>
+      <button type="button" id="logout-btn" class="btn">Log out</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- left sidebar -->
+    <aside class="sidebar">
+      <div class="side-box">
+        <div class="side-title">Menu</div>
+        <ul class="side-nav">
+          <li><a href="home.html" class="active">Home</a></li>
+          <li><a href="#">Popular</a></li>
+          <li><a href="#">Unanswered</a></li>
+          <li><a href="#">Saved</a></li>
+          <li><a href="#">Settings</a></li>
+        </ul>
+      </div>
+
+      <div class="side-box">
+        <div class="side-title">Subjects</div>
+        <ul class="side-nav">
+          <li><a href="#">Computer Science</a></li>
+          <li><a href="#">Mathematics</a></li>
+          <li><a href="#">Engineering</a></li>
+          <li><a href="#">Exam Tips</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- center feed slot -->
+    <main class="feed-placeholder">
+      Feed content goes here
+    </main>
+
+    <!-- right sidebar -->
+    <aside class="sidebar sidebar-right">
+      <div class="side-box">
+        <div class="side-title">Popular Today</div>
+        <p class="side-note">Top helpful posts will appear here.</p>
+      </div>
+
+      <div class="side-box">
+        <div class="side-title">Guidelines</div>
+        <p class="side-note">Keep questions academic and credit original authors when reposting.</p>
+      </div>
+    </aside>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>
