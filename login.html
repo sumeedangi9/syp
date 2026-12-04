@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudentPulse - Login</title>
+  <!-- simple login and register page for studentpulse -->
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-image: url('student_bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-color: #1a1a1a;
+      color: #111111;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 18, 22, 0.58);
+      z-index: 0;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 860px;
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .message {
+      color: #ffffff;
+    }
+
+    .message-brand {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #d1d5db;
+      margin-bottom: 12px;
+    }
+
+    .message h1 {
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    .message p {
+      font-size: 15px;
+      color: #e5e7eb;
+      max-width: 420px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .message-points {
+      list-style: none;
+      font-size: 13px;
+      color: #d1d5db;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-left: 2px solid rgba(255, 255, 255, 0.45);
+      padding-left: 14px;
+    }
+
+    .box {
+      background: #ffffff;
+      border: 1px solid #dddddd;
+      padding: 28px;
+    }
+
+    .box-head {
+      margin-bottom: 20px;
+    }
+
+    .box-head h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #111111;
+    }
+
+    .box-head p {
+      font-size: 12px;
+      color: #666666;
+      margin-top: 2px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: #222222;
+      margin-bottom: 5px;
+    }
+
+    .label-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .label-flex a {
+      font-size: 12px;
+      color: #666666;
+      text-decoration: none;
+    }
+
+    .label-flex a:hover {
+      color: #111111;
+      text-decoration: underline;
+    }
+
+    input,
+    select {
+      width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      font-size: 13px;
+      color: #111111;
+      background: #ffffff;
+      border: 1px solid #cccccc;
+      border-radius: 0;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #111111;
+    }
+
+    button {
+      width: 100%;
+      height: 38px;
+      background: #111111;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid #111111;
+      border-radius: 0;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    button:hover {
+      background: #2b2b2b;
+    }
+
+    .switch-line {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #eeeeee;
+      font-size: 12px;
+      color: #666666;
+      text-align: center;
+    }
+
+    .switch-line a {
+      color: #111111;
+      font-weight: 500;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .auth-status {
+      display: none;
+      margin-top: 12px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .wrapper {
+        grid-template-columns: 1fr;
+        max-width: 360px;
+        gap: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+    <div class="message">
+      <div class="message-brand">StudentPulse</div>
+      <h1>Where college students ask questions and share knowledge.</h1>
+      <p>
+        A simple academic space to post questions, find verified study notes, and repost helpful solutions with credit to the original author.
+      </p>
+      <ul class="message-points">
+        <li>Ask questions and get solutions from classmates</li>
+        <li>Repost helpful notes with original author credit</li>
+        <li>Search discussions by subject and topic</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <div class="box-head">
+        <h2 id="form-title">Student Sign In</h2>
+        <p id="form-sub">Use your college email to continue</p>
+      </div>
+
+      <!-- login form -->
+      <form id="login-form">
+        <div class="field">
+          <label for="email">College email</label>
+          <input type="email" id="email" placeholder="name@college.edu" required />
+        </div>
+
+        <div class="field">
+          <div class="label-flex">
+            <label for="password">Password</label>
+            <a href="#" id="forgot-link">Forgot?</a>
+          </div>
+          <input type="password" id="password" placeholder="••••••••" required />
+        </div>
+
+        <button type="submit">Log in</button>
+
+        <div class="switch-line">
+          New student? <a onclick="toggleMode('register')">Create an account</a>
+        </div>
+      </form>
+
+      <!-- register form -->
+      <form id="register-form" class="hidden">
+        <div class="field">
+          <label for="reg-name">Full name</label>
+          <input type="text" id="reg-name" required />
+        </div>
+
+        <div class="field">
+          <label for="reg-user">Username</label>
+          <input type="text" id="reg-user" placeholder="@username" required />
+        </div>
+
+        <div class="field">
+          <label for="reg-email">College email</label>
+          <input type="email" id="reg-email" placeholder="name@college.edu" required />
+        </div>
+
+        <div class="field">
+          <label for="reg-dept">Department</label>
+          <select id="reg-dept">
+            <option>Computer Science</option>
+            <option>Information Technology</option>
+            <option>Engineering</option>
+            <option>Mathematics</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="reg-pass">Password</label>
+          <input type="password" id="reg-pass" required />
+        </div>
+
+        <button type="submit">Create account</button>
+
+        <div class="switch-line">
+          Already have an account? <a onclick="toggleMode('login')">Log in</a>
+        </div>
+      </form>
+
+      <div id="auth-status" class="auth-status"></div>
+    </div>
+  </div>
+
+  <script>
+    function toggleMode(mode) {
+      const isReg = mode === 'register';
+      document.getElementById('login-form').classList.toggle('hidden', isReg);
+      document.getElementById('register-form').classList.toggle('hidden', !isReg);
+      document.getElementById('form-title').textContent = isReg
+        ? 'Create Account'
+        : 'Student Sign In';
+      document.getElementById('form-sub').textContent = isReg
+        ? 'Join your college discussion community'
+        : 'Use your college email to continue';
+    }
+  </script>
+  <script src="auth.js"></script>
+
+</body>
+</html>
